@@ -1,0 +1,32 @@
+name: Autonomous Red-White-Blue Security Audit
+on:
+  push:
+    branches: [main]
+    paths: ["src/**", "script/**", "test/**", "audit-bots/**"]
+  workflow_dispatch:
+  schedule:
+    - cron: "0 0 * * *"
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: foundry-rs/foundry-toolchain@v1
+      - run: forge install foundry-rs/forge-std --no-commit && forge build
+      - run: pip install -q openpyxl pillow slither-analyzer
+      - run: mkdir -p audit-reports && slither src/ --json audit-reports/slither.json || true
+      - run: |
+          anvil --port 8545 > /tmp/anvil.log 2>&1 &
+          sleep 2
+          FOUNDRY_FUZZ_RUNS=500 forge test --json > audit-reports/forge_results.json || true
+          python3 audit-bots/run_audit_suite.py
+      - run: |
+          git config user.name "AEGIS Audit Bot"
+          git config user.email "41898282+github-actions[bot]@https://github.com"
+          cp audit-reports/AEGIS_SECURITY_AUDIT_LOG.xlsx audit-reports/audit-proof-latest.png frontend/public/ && git add audit-reports/ frontend/public/
+          git commit -m "chore(audit): update real EVM Excel report and proof PNG" || exit 0
+          git push
