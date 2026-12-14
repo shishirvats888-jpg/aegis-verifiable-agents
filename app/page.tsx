@@ -163,7 +163,7 @@ export default function AegisFiveLayerCommandCenter() {
                 functionName: "issuePassport",
                 args: [acct, did, "0xf909ad493cda693d0d336d6e111aac3c9c0cb21f75e99d50c0721d61dc4181aa", 50],
               });
-              if (out) out.textContent = `CONFIRMED! Bound ${did} -> ${acct} | Tx: https://basescan.org{hash}`;
+              if (out) out.textContent = `CONFIRMED! Bound ${did} -> ${acct} | Tx: https://basescan.org/${hash}`;
             }}
             style={{ background: "#059669", color: "#fff", border: "none", borderRadius: 8, padding: "9px 14px", fontSize: 13, fontWeight: 600, cursor: "pointer" }}
           >
