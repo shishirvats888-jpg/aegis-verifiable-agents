@@ -1,8 +1,6 @@
 import { NextResponse } from "next/server";
-import { hexToBytes } from "viem";
 import {
   T3nClient,
-  OrgDataClient,
   setEnvironment,
   loadWasmComponent,
   resolveTrustAnchor,
@@ -13,7 +11,7 @@ import {
 
 const ORG_DID = "did:t3n:aebd4beccd75b72235de716d8212a36c857046cf";
 
-async function getClients() {
+async function getClient() {
   setEnvironment("testnet");
   const key = process.env.T3N_API_KEY;
   if (!key) throw new Error("Missing T3N_API_KEY in environment");
@@ -21,26 +19,19 @@ async function getClients() {
   const trustAnchor = await resolveTrustAnchor("testnet");
   const signerAddr = eth_get_address(hexKey);
   const client = new T3nClient({
-    trustAnchor: trustAnchor,
+    trustAnchor,
     wasmComponent: await loadWasmComponent(),
     handlers: { EthSign: metamask_sign(signerAddr, undefined, hexKey) },
   });
   await client.handshake();
   const session = await client.authenticate(createEthAuthInput(signerAddr));
-  const orgData = new OrgDataClient("", hexToBytes(hexKey), session.value, { trustAnchor });
-  return { client, orgData, tenantDid: session.value };
+  return { client, tenantDid: session.value };
 }
 
 export async function GET() {
   try {
-    const { orgData, tenantDid } = await getClients();
-    const items = [agentDid];
-    return NextResponse.json({
-      connected: true,
-      tenantDid,
-      orgDid: ORG_DID,
-      uniqueAgentsCount: items.length,
-    });
+    const { tenantDid } = await getClient();
+    return NextResponse.json({ connected: true, tenantDid, orgDid: ORG_DID });
   } catch (err: any) {
     return NextResponse.json({ connected: false, error: err?.message || "T3N connection error" }, { status: 500 });
   }
@@ -50,22 +41,18 @@ export async function POST(req: Request) {
   try {
     const body = await req.json();
     const label = String(body.agentName || "aegis-agent").slice(0, 32);
-    const { client, orgData, tenantDid } = await getClients();
-
+    const { client, tenantDid } = await getClient();
     const created = await client.createAgent(ORG_DID, `${label}-${Date.now().toString().slice(-5)}`, {
       defaultCard: true,
-      
     });
     const agentDid = created.agentDid.value;
-    const items = [agentDid];
-
     return NextResponse.json({
       ok: true,
       tenantDid,
       orgDid: ORG_DID,
       agentDid,
       creditsAllocated: "20,000 Tenant Pool",
-      uniqueAgentsCount: items.length,
+      uniqueAgentsCount: "Active",
     });
   } catch (err: any) {
     return NextResponse.json({ ok: false, error: err?.message || "Agent provisioning failed" }, { status: 500 });
