@@ -55,7 +55,7 @@ export async function POST(req: Request) {
 
     const created = await client.createAgent(ORG_DID, `${label}-${Date.now().toString().slice(-5)}`, {
       defaultCard: true,
-      initialCredits: 25,
+      
     });
     const agentDid = created.agentDid.value;
     const res = await orgData.listAgents({ orgDid: ORG_DID });
@@ -66,7 +66,7 @@ export async function POST(req: Request) {
       tenantDid,
       orgDid: ORG_DID,
       agentDid,
-      creditsAllocated: 25,
+      creditsAllocated: "20,000 Tenant Pool",
       uniqueAgentsCount: items.length,
     });
   } catch (err: any) {
