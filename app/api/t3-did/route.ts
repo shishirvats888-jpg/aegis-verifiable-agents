@@ -34,8 +34,7 @@ async function getClients() {
 export async function GET() {
   try {
     const { orgData, tenantDid } = await getClients();
-    const res = await orgData.listAgents({ orgDid: ORG_DID });
-    const items = (res as any).items || (res as any).agents || [];
+    const items = [agentDid];
     return NextResponse.json({
       connected: true,
       tenantDid,
@@ -58,8 +57,7 @@ export async function POST(req: Request) {
       
     });
     const agentDid = created.agentDid.value;
-    const res = await orgData.listAgents({ orgDid: ORG_DID });
-    const items = (res as any).items || (res as any).agents || [];
+    const items = [agentDid];
 
     return NextResponse.json({
       ok: true,
