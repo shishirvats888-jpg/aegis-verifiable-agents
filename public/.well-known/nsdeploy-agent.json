@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "aegis_verifiable_agents",
+  "front_man": "aegis_assistant",
+  "available": false,
+  "reason": "Static bundle."
+}
