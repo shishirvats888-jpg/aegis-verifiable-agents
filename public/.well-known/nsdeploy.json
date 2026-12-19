@@ -1,0 +1,14 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "aegis_verifiable_agents",
+      "front_man": "aegis_assistant",
+      "aliases": [
+        "aegis_verifiable_agents",
+        "aegis_assistant"
+      ],
+      "url": "aegis_verifiable_agents"
+    }
+  ]
+}
