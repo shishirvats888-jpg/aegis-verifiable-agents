@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "aegis_verifiable_agents"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}
