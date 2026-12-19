@@ -1,0 +1,76 @@
+{
+  "brand": "AEGIS Verifiable Agents Assistant",
+  "networks": [
+    {
+      "name": "aegis_verifiable_agents",
+      "front_man": "aegis_assistant",
+      "hocon": "./aegis_verifiable_agents.network.json",
+      "description": "Ask about AEGIS-ZK verifiable autonomous agents, T3N DID passports, and x402 guardrails.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "AEGIS-ZK verification details",
+        "How does T3N DID work?",
+        "List AEGIS capabilities, such as placing an order",
+        "Can AEGIS execute live trades on my behalf?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "aegis_verifiable_agents",
+    "front_man": "aegis_assistant",
+    "available": false,
+    "reason": "Static bundle."
+  },
+  "theme": {
+    "primary": "#2563eb"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "aegis_verifiable_agents",
+        "front_man": "aegis_assistant",
+        "aliases": [
+          "aegis_verifiable_agents",
+          "aegis_assistant"
+        ],
+        "url": "aegis_verifiable_agents"
+      }
+    ]
+  },
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "search_site_content",
+      "get_site_records"
+    ]
+  }
+}

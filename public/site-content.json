@@ -1,0 +1,29 @@
+{
+  "crawledAt": "2026-12-19T22:31:13.921Z",
+  "pages": [
+    {
+      "url": "https://aegis-verifiable-agents.vercel.app/",
+      "title": "AEGIS-ZK | Verifiable Autonomous Agent Execution Firewall",
+      "text": "AEGIS-ZK provides T3N DID identity passports, zero-knowledge policy proofs, and x402 payment guardrails for AI agents."
+    }
+  ],
+  "records": {
+    "capabilities": [
+      {
+        "id": "t3n-did",
+        "name": "T3N DID Passport",
+        "description": "Cryptographic identity verification for autonomous agents."
+      },
+      {
+        "id": "zk-firewall",
+        "name": "Zero-Knowledge Firewall",
+        "description": "Verifies policy compliance without exposing sensitive state."
+      },
+      {
+        "id": "x402-guard",
+        "name": "x402 Payment Guard",
+        "description": "Rate-limits and validates agent micro-transactions."
+      }
+    ]
+  }
+}
